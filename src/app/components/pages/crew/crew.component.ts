@@ -37,6 +37,7 @@ export class CrewComponent extends ApiBase implements OnInit {
     columns: [
       { title: '', field_value: 'statusText', sort: false },
       { title: 'Crew name', field_value: 'name', sort: true, type: 'action' },
+      { title: '', field_value: 'link', type: 'link_icon', showOnHover: true },
       { title: 'Hours', field_value: 'hours', sort: true },
       { title: 'Classif', field_value: 'classText', sort: true },
       { title: 'PayOpt', field_value: 'paymentOptionText', sort: true },
@@ -73,6 +74,7 @@ export class CrewComponent extends ApiBase implements OnInit {
             ...crew,
             id: crew.crewId,
             hours: `${ crew.completed }/${ crew.scheduled }`,
+            link: `<a target="_blank" href="/crew/${crew.crewId}"><i class="fa-solid fa-external-link"></i></a>`,
             statusText: this._sanitizer.bypassSecurityTrustHtml(
               crew.isActive
                 ? '<i class="fa-solid fa-circle-check text-success"></i>'
