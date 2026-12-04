@@ -408,6 +408,8 @@ export interface JobPartCrewAdditionalDetail {
   lateChange?: boolean;
   onHoliday?: number;
   onWarnings?: number;
+  isOvertime?: number;
+  overtime?: string;
 }
 
 export interface StatusIcon {

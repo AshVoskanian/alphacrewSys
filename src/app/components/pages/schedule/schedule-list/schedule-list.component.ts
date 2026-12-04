@@ -477,6 +477,8 @@ export class ScheduleListComponent extends ApiBase implements OnInit, AfterViewI
                   name: '',
                   onHoliday: undefined,
                   onWarnings: undefined,
+                  isOvertime: undefined,
+                  overtime: undefined,
                   crewSkillsText: ''
                 }
                 : c
@@ -1058,6 +1060,8 @@ export class ScheduleListComponent extends ApiBase implements OnInit, AfterViewI
       'lateChange',
       'onHoliday',
       'onWarnings',
+      'isOvertime',
+      'overtime',
       'hours',
       'byNotification',
       'byCrewManager',

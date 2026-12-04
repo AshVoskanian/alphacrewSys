@@ -455,6 +455,8 @@ export class ScheduleListJobScopedComponent extends ApiBase implements OnInit, A
                   name: '',
                   onHoliday: undefined,
                   onWarnings: undefined,
+                  isOvertime: undefined,
+                  overtime: undefined,
                   crewSkillsText: ''
                 }
                 : c
@@ -1029,6 +1031,8 @@ export class ScheduleListJobScopedComponent extends ApiBase implements OnInit, A
       'lateChange',
       'onHoliday',
       'onWarnings',
+      'isOvertime',
+      'overtime',
       'hours',
       'byNotification',
       'byCrewManager',
