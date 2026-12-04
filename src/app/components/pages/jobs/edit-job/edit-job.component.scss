@@ -1,3 +1,32 @@
+.details-link-field-wrap {
+  position: relative;
+
+  .field-details-link {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    color: var(--theme-default);
+    line-height: 1;
+    padding: 4px;
+  }
+
+  .form-control {
+    padding-right: 32px;
+  }
+
+  &--select {
+    .field-details-link {
+      right: 36px;
+    }
+
+    ::ng-deep .select2-selection__rendered {
+      padding-right: 54px !important;
+    }
+  }
+}
+
 // Text selection on purple bar: default highlight is light-on-light with white text → invisible
 .job-financial-summary-bar {
   ::selection {

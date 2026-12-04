@@ -128,11 +128,26 @@
           } @else {
             <div class="mb-3">
               <label class="form-label" for="clientId">Client/Company</label>
-              <select2 [data]="jobClients()" [templates]="template" id="clientId" formControlName="clientId">
-                <ng-template #template let-item="label">
-                  {{ item }}
-                </ng-template>
-              </select2>
+              <div class="details-link-field-wrap details-link-field-wrap--select">
+                <select2 [data]="jobClients()" [templates]="template" id="clientId" formControlName="clientId">
+                  <ng-template #template let-item="label">
+                    {{ item }}
+                  </ng-template>
+                </select2>
+                @if (form.get('clientId')?.value) {
+                  <a
+                    [href]="'/clients/' + form.get('clientId')?.value"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="field-details-link"
+                    [ngbTooltip]="'Open client details'"
+                    container="body"
+                    [openDelay]="200"
+                    (click)="$event.stopPropagation()">
+                    <i class="fa-solid fa-external-link"></i>
+                  </a>
+                }
+              </div>
             </div>
           }
           @if (venueLoading()) {
@@ -143,19 +158,34 @@
           } @else {
             <div>
               <label class="form-label" for="venue">Address/Venue</label>
-              <input
-                type="text"
-                #venueInstance
-                class="form-control"
-                formControlName="venue"
-                [ngbTypeahead]="search"
-                [inputFormatter]="inputFormatter"
-                [resultFormatter]="resultFormatter"
-                [container]="'custom-scrollbar'"
-                (click)="click$.next($any($event).target.value)"
-                (selectItem)="onVenueSelect($event)"
-                id="venue"
-              />
+              <div class="details-link-field-wrap">
+                <input
+                  type="text"
+                  #venueInstance
+                  class="form-control"
+                  formControlName="venue"
+                  [ngbTypeahead]="search"
+                  [inputFormatter]="inputFormatter"
+                  [resultFormatter]="resultFormatter"
+                  [container]="'custom-scrollbar'"
+                  (click)="click$.next($any($event).target.value)"
+                  (selectItem)="onVenueSelect($event)"
+                  id="venue"
+                />
+                @if (form.get('venueId')?.value) {
+                  <a
+                    [href]="'/venue/' + form.get('venueId')?.value"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="field-details-link"
+                    [ngbTooltip]="'Open venue details'"
+                    container="body"
+                    [openDelay]="200"
+                    (click)="$event.stopPropagation()">
+                    <i class="fa-solid fa-external-link"></i>
+                  </a>
+                }
+              </div>
             </div>
           }
         </div>
