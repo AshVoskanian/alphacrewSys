@@ -60,6 +60,8 @@ export interface Schedule {
   messageStatus: number;
   smsStatusColour: string;
   smsStatusTitle: string;
+  /** From `GetJobPartCrewAdditionalDetailsSms` — drives crew strength gauge. */
+  experienceWeighting?: number;
   icon?:string;
   iconColor?:string;
   confirmed?: string;
@@ -359,6 +361,8 @@ export interface JobMessageStatus {
   onsitePhoneSecondary: string;
   lastModified: string;
   editedBy: string;
+  experienceWeighting?: number;
+  costWeighting?: number;
 }
 
 export interface CrewDetailForShift {

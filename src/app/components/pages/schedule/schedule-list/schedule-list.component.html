@@ -453,9 +453,11 @@
         </button>
       }
 
-      <div class="action-button crew-strength-gauge-slot">
-        <app-crew-strength-gauge [score]="73.6" />
-      </div>
+      @if (schedule.experienceWeighting != null) {
+        <div class="action-button crew-strength-gauge-slot">
+          <app-crew-strength-gauge [score]="schedule.experienceWeighting" />
+        </div>
+      }
 
       <button type="button"
               (click)="getActivities(schedule, popoverRef)"

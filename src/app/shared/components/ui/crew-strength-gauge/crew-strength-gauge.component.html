@@ -10,7 +10,10 @@
   [title]="displayScore()"
   (click)="toggle()">
   <span class="panel">
-    <span class="icon" aria-hidden="true"></span>
+    <span class="collapsed">
+      <span class="score">{{ displayScore() }}</span>
+      <span class="icon" aria-hidden="true"></span>
+    </span>
     <span class="inner" aria-hidden="true">
       <span class="bar"></span>
       <span class="ideal"></span>

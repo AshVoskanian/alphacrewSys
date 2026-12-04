@@ -1030,7 +1030,8 @@ export class ScheduleListComponent extends ApiBase implements OnInit, AfterViewI
           schedule.onsiteContact !== status.onsiteContact ||
           schedule.onsiteEmail !== status.onsiteEmail ||
           schedule.onsitePhone !== status.onsitePhone ||
-          schedule.onsitePhoneSecondary !== status.onsitePhoneSecondary
+          schedule.onsitePhoneSecondary !== status.onsitePhoneSecondary ||
+          ('experienceWeighting' in schedule && schedule.experienceWeighting !== status.experienceWeighting)
         );
 
         return {
@@ -1043,6 +1044,7 @@ export class ScheduleListComponent extends ApiBase implements OnInit, AfterViewI
           onsiteEmail: status.onsiteEmail,
           onsitePhone: status.onsitePhone,
           onsitePhoneSecondary: status.onsitePhoneSecondary,
+          experienceWeighting: status.experienceWeighting,
           changed,
         };
       });
