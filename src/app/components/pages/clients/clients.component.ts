@@ -36,6 +36,7 @@ export class ClientsComponent extends ApiBase implements OnInit {
     columns: [
       { title: '', field_value: 'statusText', sort: false },
       { title: 'Client Name', field_value: 'companyName', sort: true, type: 'action' },
+      { title: '', field_value: 'link', type: 'link_icon', showOnHover: true },
       { title: 'Contact', field_value: 'contactName', sort: true },
       { title: 'PostCode', field_value: 'postcode', sort: true },
       { title: 'Email', field_value: 'emailAddress', sort: true },
@@ -67,6 +68,7 @@ export class ClientsComponent extends ApiBase implements OnInit {
           this.tableConfig.data = res.data.clientIndex.map((client: Client) => ({
             ...client,
             id: client.clientId,
+            link: `<a target="_blank" href="/clients/${client.clientId}"><i class="fa-solid fa-external-link"></i></a>`,
             statusText: this._sanitizer.bypassSecurityTrustHtml(
               client.isActive
                 ? '<i class="fa-solid fa-circle-check text-success"></i>'
