@@ -1,0 +1,20 @@
+<button
+  type="button"
+  class="crew-gauge"
+  [class.open]="isOpen()"
+  [style.--score]="score()"
+  [style.--c]="bucketColor()"
+  [style.--fg]="bucketFg()"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-label]="ariaLabel()"
+  [title]="displayScore()"
+  (click)="toggle()">
+  <span class="panel">
+    <span class="icon" aria-hidden="true"></span>
+    <span class="inner" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="ideal"></span>
+      <span class="pin"></span>
+    </span>
+  </span>
+</button>

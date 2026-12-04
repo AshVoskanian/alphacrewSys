@@ -412,6 +412,22 @@
       right: 100px;
       top: 0;
     }
+
+    &.crew-strength-gauge-slot {
+      top: auto;
+      bottom: 22px;
+      right: 15px;
+      left: auto;
+      width: 200px;
+      height: 30px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
   }
 }
 

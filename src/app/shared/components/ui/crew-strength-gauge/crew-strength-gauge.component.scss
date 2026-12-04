@@ -1,0 +1,178 @@
+:host {
+  --crew-gauge-ink: #1f2933;
+  --crew-gauge-bg: #ffffff;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.crew-gauge {
+  --score: 90;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 30px;
+  height: 30px;
+  z-index: 1;
+
+  &.open {
+    z-index: 10;
+  }
+
+  span {
+    display: block;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #3f8ce8;
+    outline-offset: 2px;
+    border-radius: 7px;
+  }
+
+  .panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background-color: var(--c, #8a949e);
+    clip-path: inset(0 0 0 0 round 7px);
+    transition:
+      width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.35s ease,
+      clip-path 0.35s ease;
+  }
+
+  &.open .panel {
+    width: 200px;
+    background-color: transparent;
+    clip-path: inset(-3px -8px -3px -8px round 7px);
+  }
+
+  .icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    transition: opacity 0.15s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-left: 2.5px solid var(--fg, #fff);
+      border-bottom: 2.5px solid var(--fg, #fff);
+      transform: translate(-35%, -50%) rotate(45deg);
+    }
+  }
+
+  &.open .icon {
+    opacity: 0;
+  }
+
+  .inner {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 200px;
+    height: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  &.open .inner {
+    opacity: 1;
+    transition-delay: 0.12s;
+  }
+
+  .bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(
+      to right,
+      #b71c1c 0 6.667%,
+      #d32f2f 6.667% 13.333%,
+      #e8541e 13.333% 20%,
+      #f57c00 20% 26.667%,
+      #ffa000 26.667% 33.333%,
+      #ffc107 33.333% 40%,
+      #8bc34a 40% 46.667%,
+      #2e9e4f 46.667% 53.333%,
+      #26a69a 53.333% 60%,
+      #26c6da 60% 66.667%,
+      #29b6f6 66.667% 73.333%,
+      #3f8ce8 73.333% 80%,
+      #5c6bc0 80% 86.667%,
+      #7e57c2 86.667% 93.333%,
+      #6a1b9a 93.333% 100%
+    );
+  }
+
+  .ideal {
+    position: absolute;
+    top: 0;
+    left: 46.667%;
+    width: 6.667%;
+    height: 22px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+    border-radius: 2px;
+  }
+
+  .pin {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 30px;
+    left: calc((clamp(52.5, var(--score), 127.5) - 52.5) / 75 * 100%);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -2.5px;
+      top: -1px;
+      width: 5px;
+      height: 24px;
+      box-sizing: border-box;
+      background: #fff;
+      border: 1px solid #111;
+      border-radius: 2px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 23px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 7px solid var(--crew-gauge-ink);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-gauge .panel,
+  .crew-gauge .inner,
+  .crew-gauge .icon {
+    transition: none;
+  }
+}
