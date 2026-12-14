@@ -330,7 +330,13 @@
                                 }
 
                                 @if (crew.isOvertime > 0) {
-                                  <span class="text-danger m-r-3 pointer" [ngbTooltip]="crew.overtime">OVT</span>
+                                  <span
+                                    class="text-danger m-r-3 pointer"
+                                    [ngbTooltip]="crew.overtime"
+                                    [placement]="['left', 'auto']"
+                                    container="body"
+                                    tooltipClass="crew-overtime-tooltip"
+                                  >OVT</span>
                                 }
 
                                 @if (crew.onWarnings > 0) {

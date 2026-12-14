@@ -65,3 +65,13 @@ ngb-typeahead-window.job-part-tag-typeahead-popup {
 .dropdown-menu.crew-list-tag-filter-menu {
   z-index: 10050 !important;
 }
+
+// Schedule crew overtime tooltip (rendered outside component host)
+.tooltip.crew-overtime-tooltip {
+  .tooltip-inner {
+    max-width: min(92vw, 480px) !important;
+    width: max-content;
+    white-space: normal;
+    text-align: left;
+  }
+}
