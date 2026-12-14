@@ -32,7 +32,7 @@
                 <div class="job-id-cell">
                   <span
                     class="job-id-overdue-indicator"
-                    [style.background-color]="details.statusColour || '#c5c5c5'">
+                    [style.background-color]="details.statusBadge || '#c5c5c5'">
                   </span>
                   <div class="job-id-box" ngbDropdown container="body">
                     <span class="job-id-number" (click)="itemSelect(details)">{{ details.jobId }}</span>

@@ -14,7 +14,7 @@ export interface Job {
   statusText: string;
   statusLabel?: string;
   statusContent: string;
-  statusColour: string;
+  statusBadge: string;
   statusId: number;
   paidDate: string | null;
   paidDateString: string;

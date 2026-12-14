@@ -97,7 +97,7 @@ export class JobsComponent extends ApiBase implements OnInit {
             `,
             link: `<a target="_blank" href="/jobs/${job.jobId}"><i class="fa-solid fa-external-link"></i></a>`,
             statusText: this._sanitizer.bypassSecurityTrustHtml(
-              `<p class="m-0 text-center p-x-5 rounded" style="background: ${job.statusColour}; color: #000   ">${job.statusText}</p>
+              `<p class="m-0 text-center p-x-5 rounded" style="background: ${job.statusBadge}; color: #000   ">${job.statusText}</p>
                      <p class="m-0 text-nowrap text-center" style="color: ${job.requiresPO && !job.purchaseOrder ? 'red' : 'black'}">${job.requiresPO && !job.purchaseOrder ? '(PO Required)' : (job.purchaseOrder || '')}</p>`
             ),
             costDisplay: this._currency.transform(job.cost, 'GBP', 'symbol', '1.2-2')
