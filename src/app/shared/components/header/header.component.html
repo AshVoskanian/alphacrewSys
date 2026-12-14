@@ -28,7 +28,8 @@
                    placeholder="yyyy-mm-dd" name="from"
                    formControlName="date"
                    ngbDatepicker #fromDate="ngbDatepicker"
-                   (click)="fromDate.toggle()">
+                   (click)="fromDate.toggle()"
+                   (dateSelect)="submit()">
           </div>
           <div class="col-auto d-flex justify-content-start align-items-center d-none d-lg-flex">
             <button class="btn p-x-14 btn-primary" type="submit"><i class="fa-solid fa-arrows-rotate"></i></button>
