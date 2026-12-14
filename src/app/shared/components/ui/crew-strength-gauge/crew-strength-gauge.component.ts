@@ -34,7 +34,7 @@ export class CrewStrengthGaugeComponent {
 
   readonly displayScore = computed(() => {
     const value = this.score();
-    return Number.isFinite(value) ? value.toFixed(1) : '—';
+    return Number.isFinite(value) ? String(Math.round(value)) : '—';
   });
 
   readonly ariaLabel = computed(

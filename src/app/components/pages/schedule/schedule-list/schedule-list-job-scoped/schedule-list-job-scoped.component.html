@@ -399,6 +399,11 @@
                       <i class="fa-solid fa-comments me-2 txt-{{colorsConfig[schedule.statusId]}} f-14"></i>
                       <span class="txt-{{colorsConfig[schedule.statusId]}}">Comments</span>
                     </div>
+                    @if (schedule.experienceWeighting != null) {
+                      <div class="crew-strength-gauge-slot">
+                        <app-crew-strength-gauge [score]="schedule.experienceWeighting" />
+                      </div>
+                    }
                   </div>
                 </div>
 
@@ -466,12 +471,6 @@
               <i class="fa-solid"
                  [ngClass]="schedule.crewLockLoader ? 'fa-spinner fa-spin' : (schedule.isCrewLocked ? 'fa-lock' : 'fa-lock-open')"></i>
             </button>
-          }
-
-          @if (schedule.experienceWeighting != null) {
-            <div class="action-button crew-strength-gauge-slot">
-              <app-crew-strength-gauge [score]="schedule.experienceWeighting" />
-            </div>
           }
 
           <button type="button"

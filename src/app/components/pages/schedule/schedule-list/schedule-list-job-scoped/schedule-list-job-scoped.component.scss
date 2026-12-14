@@ -412,21 +412,31 @@
       right: 100px;
       top: 0;
     }
+  }
 
-    &.crew-strength-gauge-slot {
-      top: auto;
-      bottom: 22px;
-      right: 15px;
-      left: auto;
+  .main-divider {
+    .divider-body {
+      position: relative;
+      margin-top: 5px;
+    }
+
+    .crew-strength-gauge-slot {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
       width: 200px;
       height: 30px;
       display: flex;
       justify-content: flex-end;
-      align-items: flex-end;
+      align-items: center;
       padding: 0;
-      background: transparent;
-      border: 0;
-      box-shadow: none;
+      z-index: 2;
+      pointer-events: none;
+
+      app-crew-strength-gauge {
+        pointer-events: auto;
+      }
     }
   }
 }
